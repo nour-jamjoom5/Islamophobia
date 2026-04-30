@@ -3,919 +3,671 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Architecture of Fear — Islamophobia in the United States</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<title>Islamophobia in the United States</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #1a1208;
-    --cream: #f5f0e8;
-    --parchment: #ede5d0;
-    --gold: #c9a84c;
-    --rust: #8b2a1a;
-    --deep-green: #1e3a2f;
-    --muted: #6b5e4a;
-    --light-muted: #a09070;
-    --border: #c8b99a;
-  }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
-
   body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 18px;
-    line-height: 1.75;
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #222;
+    background: #fff;
   }
 
   /* NAV */
   nav {
+    background: #1a3a5c;
+    padding: 0 2rem;
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--ink);
-    border-bottom: 3px solid var(--gold);
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 2.5rem;
-    height: 56px;
+    height: 52px;
   }
 
   .nav-brand {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
+    color: #fff;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
     text-decoration: none;
   }
 
   .nav-links {
-    display: flex;
-    gap: 0;
     list-style: none;
-    overflow-x: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
   }
 
   .nav-links a {
-    display: block;
-    padding: 0 1rem;
-    height: 56px;
-    line-height: 56px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #c8b99a;
+    color: #ccd9e8;
     text-decoration: none;
-    transition: color 0.2s, background 0.2s;
-    white-space: nowrap;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.78rem;
+    padding: 0 0.75rem;
+    height: 52px;
+    line-height: 52px;
+    display: block;
+    transition: color 0.15s;
   }
 
-  .nav-links a:hover {
-    color: var(--gold);
-    background: rgba(201,168,76,0.08);
-  }
+  .nav-links a:hover { color: #fff; }
 
   /* HERO */
   #home {
-    min-height: 100vh;
-    background: var(--ink);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 5rem 10% 5rem;
-    position: relative;
-    overflow: hidden;
+    background: #1a3a5c;
+    color: #fff;
+    padding: 4rem 2rem;
+    border-bottom: 4px solid #c9a84c;
   }
 
-  #home::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0; bottom: 0;
-    width: 40%;
-    background: linear-gradient(135deg, transparent 0%, rgba(201,168,76,0.06) 50%, transparent 100%);
-    pointer-events: none;
+  .hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
   }
 
-  #home::after {
-    content: '1619–2026';
-    position: absolute;
-    bottom: 3rem;
-    right: 8%;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.3em;
-    color: rgba(201,168,76,0.3);
+  .hero-tag {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
+    color: #c9a84c;
+    margin-bottom: 1.25rem;
   }
 
-  .hero-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 2rem;
-    border-left: 3px solid var(--gold);
-    padding-left: 1rem;
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: #fff;
   }
 
-  .hero-title {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(3rem, 8vw, 7rem);
-    font-weight: 900;
-    color: var(--cream);
-    line-height: 1.0;
+  .hero-sub {
+    font-size: 1rem;
+    color: #b0c4d8;
     margin-bottom: 1.5rem;
-    max-width: 800px;
-  }
-
-  .hero-title em {
-    color: var(--gold);
-    font-style: italic;
-  }
-
-  .hero-subtitle {
-    font-size: 1.15rem;
-    color: #c8b99a;
-    max-width: 580px;
-    margin-bottom: 2.5rem;
     line-height: 1.7;
-    font-weight: 300;
   }
 
   .hero-thesis {
-    background: rgba(201,168,76,0.1);
-    border-left: 4px solid var(--gold);
-    padding: 1.25rem 1.75rem;
-    max-width: 620px;
-    font-size: 1rem;
-    color: var(--cream);
+    background: rgba(255,255,255,0.08);
+    border-left: 3px solid #c9a84c;
+    padding: 1rem 1.25rem;
     font-style: italic;
-    margin-bottom: 3rem;
+    font-size: 0.95rem;
+    color: #dde8f0;
+    margin-bottom: 1.75rem;
     line-height: 1.7;
   }
 
-  .hero-team {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(200,185,154,0.6);
-  }
-
-  .hero-team span {
-    color: rgba(200,185,154,0.9);
-  }
-
-  .scroll-cue {
-    margin-top: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(201,168,76,0.5);
-    animation: pulse 2.5s infinite;
-  }
-
-  .scroll-cue::before {
-    content: '↓';
-    font-size: 1.2rem;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-  }
-
-  /* SECTION WRAPPER */
-  section {
-    padding: 5rem 10%;
-  }
-
-  section:nth-child(even) {
-    background: var(--parchment);
-  }
-
-  .section-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--rust);
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .section-label::before {
-    content: '';
-    display: block;
-    width: 2.5rem;
-    height: 2px;
-    background: var(--rust);
-  }
-
-  h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    line-height: 1.15;
-    margin-bottom: 1.5rem;
-    color: var(--ink);
-  }
-
-  h3 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 2.5rem 0 1rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.5rem;
-  }
-
-  p {
-    margin-bottom: 1.25rem;
-    color: #2d2112;
-  }
-
-  .lead {
-    font-size: 1.15rem;
-    font-weight: 400;
-    color: var(--muted);
-    font-style: italic;
-    margin-bottom: 2rem;
-  }
-
-  /* PULL QUOTE */
-  .pullquote {
-    margin: 2.5rem 0;
-    padding: 1.5rem 2rem 1.5rem 2.5rem;
-    border-left: 5px solid var(--gold);
-    background: rgba(201,168,76,0.07);
-    font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    font-style: italic;
-    color: var(--ink);
-    line-height: 1.6;
-  }
-
-  .pullquote cite {
-    display: block;
-    margin-top: 0.75rem;
-    font-size: 0.8rem;
+  .hero-thesis strong {
     font-style: normal;
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.72rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--light-muted);
-  }
-
-  /* STAT BOXES */
-  .stat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.25rem;
-    margin: 2.5rem 0;
-  }
-
-  .stat-box {
-    background: var(--ink);
-    padding: 1.75rem 1.5rem;
-    text-align: center;
-  }
-
-  .stat-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    font-weight: 900;
-    color: var(--gold);
-    line-height: 1;
+    color: #c9a84c;
     display: block;
     margin-bottom: 0.5rem;
   }
 
-  .stat-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
+  .hero-names {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.82rem;
+    color: #7a9bb8;
+  }
+
+  .hero-names span { color: #b0c4d8; }
+
+  /* CONTENT SECTIONS */
+  section {
+    padding: 3.5rem 2rem;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  section:nth-child(even) {
+    background: #f7f7f5;
+  }
+
+  .section-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .section-num {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #c8b99a;
+    color: #888;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #1a3a5c;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a3a5c;
+    margin: 2rem 0 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #ddd;
+  }
+
+  h4 {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 0.4rem;
+  }
+
+  p {
+    margin-bottom: 1.1rem;
+    color: #333;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.75;
+  }
+
+  /* BLOCKQUOTE */
+  blockquote {
+    border-left: 3px solid #c9a84c;
+    margin: 1.75rem 0;
+    padding: 0.75rem 1.25rem;
+    background: #faf8f2;
+    font-style: italic;
+    color: #444;
+    font-size: 0.97rem;
+    line-height: 1.7;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    font-style: normal;
+    font-family: 'Open Sans', sans-serif;
+    color: #888;
+  }
+
+  /* STAT GRID */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 1.75rem 0;
+  }
+
+  .stat-box {
+    background: #1a3a5c;
+    color: #fff;
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Merriweather', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #c9a84c;
+    display: block;
+    margin-bottom: 0.35rem;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.72rem;
+    color: #b0c4d8;
     line-height: 1.4;
   }
 
-  /* POLICY CARDS */
-  .policy-card {
-    border: 1px solid var(--border);
-    padding: 1.75rem;
-    margin: 1.5rem 0;
-    position: relative;
-  }
-
-  .policy-card::before {
-    content: attr(data-era);
-    position: absolute;
-    top: -0.6rem;
-    left: 1.5rem;
-    background: var(--cream);
-    padding: 0 0.5rem;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--rust);
-  }
-
-  section:nth-child(even) .policy-card::before {
-    background: var(--parchment);
-  }
-
-  .policy-card h4 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.75rem;
-    color: var(--ink);
-  }
-
-  /* FIGURE CARDS */
-  .figure-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin: 2rem 0;
-  }
-
-  .figure-card {
-    background: var(--ink);
-    padding: 1.75rem;
-    color: var(--cream);
-  }
-
-  .figure-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--gold);
-    margin-bottom: 0.25rem;
-  }
-
-  .figure-role {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--light-muted);
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid rgba(201,168,76,0.2);
-  }
-
-  .figure-card p {
-    color: #c8b99a;
-    font-size: 0.95rem;
-    line-height: 1.65;
-  }
-
-  /* ORG CARDS */
-  .org-card {
-    display: flex;
-    gap: 1.5rem;
-    border-bottom: 1px solid var(--border);
-    padding: 2rem 0;
-    align-items: flex-start;
-  }
-
-  .org-badge {
-    flex-shrink: 0;
-    width: 3.5rem;
-    height: 3.5rem;
-    background: var(--deep-green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    font-weight: 900;
-    color: var(--gold);
-  }
-
-  .org-content h4 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--deep-green);
-    margin-bottom: 0.35rem;
-  }
-
-  .org-content p {
-    font-size: 0.95rem;
-    color: var(--muted);
-    margin-bottom: 0;
-  }
-
-  /* SUCCESS CASES */
-  .success-card {
-    background: var(--deep-green);
-    padding: 2rem;
-    margin: 1.25rem 0;
-    color: var(--cream);
-    position: relative;
-  }
-
-  .success-card::before {
-    content: '✓';
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    color: var(--gold);
-    font-size: 1.5rem;
-  }
-
-  .success-card h4 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.15rem;
-    color: var(--gold);
-    margin-bottom: 0.75rem;
-  }
-
-  .success-card p {
-    color: #b0c8b8;
-    font-size: 0.95rem;
-    line-height: 1.65;
-    margin-bottom: 0;
-  }
-
-  /* BIBLIOGRAPHY */
-  .bib-section h3 {
-    color: var(--rust);
-    border-color: var(--rust);
-  }
-
-  .bib-entry {
-    font-size: 0.9rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-    padding-left: 2rem;
-    text-indent: -2rem;
-  }
-
-  /* DARK SECTIONS */
-  .dark-section {
-    background: var(--ink) !important;
-    color: var(--cream);
-  }
-
-  .dark-section h2,
-  .dark-section h3 { color: var(--gold); }
-
-  .dark-section p { color: #c8b99a; }
-
-  .dark-section .section-label { color: #c8b99a; }
-  .dark-section .section-label::before { background: #c8b99a; }
-
-  .dark-section h3 { border-color: rgba(201,168,76,0.3); }
-
-  .dark-section .pullquote {
-    background: rgba(201,168,76,0.1);
-    color: var(--cream);
-  }
-
-  .dark-section .policy-card {
-    border-color: rgba(201,168,76,0.2);
-    background: rgba(201,168,76,0.04);
-  }
-
-  .dark-section .policy-card::before { background: var(--ink); }
-  .dark-section .policy-card h4 { color: var(--gold); }
-  .dark-section .policy-card p { color: #c8b99a; }
-
-  /* DIVIDER */
-  .ornament {
-    text-align: center;
-    color: var(--gold);
-    font-size: 1.2rem;
-    margin: 2rem 0;
-    letter-spacing: 0.5em;
-  }
-
-  /* COUNTRY PROFILE TABLE */
-  .profile-table {
+  /* TABLE */
+  table {
     width: 100%;
     border-collapse: collapse;
     margin: 1.5rem 0;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 
-  .profile-table th {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  th {
+    font-family: 'Open Sans', sans-serif;
     font-size: 0.72rem;
-    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888;
     text-align: left;
-    padding: 0.75rem 1rem;
-    border-bottom: 2px solid var(--border);
-    width: 30%;
-  }
-
-  .profile-table td {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--border);
-    color: var(--ink);
+    padding: 0.6rem 0.75rem;
+    border-bottom: 2px solid #ddd;
+    width: 28%;
     vertical-align: top;
   }
 
-  .profile-table tr:last-child td,
-  .profile-table tr:last-child th {
-    border-bottom: none;
+  td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    vertical-align: top;
   }
 
-  /* TIMELINE */
-  .timeline {
-    position: relative;
-    padding-left: 2.5rem;
-    margin: 2rem 0;
+  /* POLICY / FIGURE CARDS */
+  .card {
+    border: 1px solid #ddd;
+    padding: 1.25rem;
+    margin: 1rem 0;
+    background: #fff;
   }
 
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0.5rem;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--border);
+  section:nth-child(even) .card {
+    background: #fff;
   }
 
-  .timeline-item {
-    position: relative;
-    margin-bottom: 2rem;
-  }
-
-  .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -2.25rem;
-    top: 0.5rem;
-    width: 0.75rem;
-    height: 0.75rem;
-    background: var(--gold);
-    border-radius: 50%;
-  }
-
-  .timeline-year {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.15em;
+  .card-tag {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--rust);
-    margin-bottom: 0.25rem;
+    color: #c9a84c;
+    margin-bottom: 0.4rem;
   }
 
-  .timeline-item p {
-    font-size: 0.95rem;
-    margin-bottom: 0;
+  /* ORG LIST */
+  .org-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #eee;
+    align-items: flex-start;
+  }
+
+  .org-initial {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #1a3a5c;
+    color: #c9a84c;
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .org-item h4 { color: #1a3a5c; }
+  .org-item p { font-size: 0.9rem; color: #555; margin-bottom: 0; }
+
+  /* SUCCESS */
+  .success-item {
+    border-left: 3px solid #2e7d4f;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    background: #f4faf6;
+  }
+
+  .success-item h4 { color: #2e7d4f; margin-bottom: 0.4rem; }
+  .success-item p { font-size: 0.9rem; color: #444; margin-bottom: 0; }
+
+  /* FIGURE CARDS GRID */
+  .figure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  /* BIB */
+  .bib-entry {
+    font-size: 0.85rem;
+    color: #555;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #eee;
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+    line-height: 1.6;
   }
 
   /* FOOTER */
   footer {
-    background: #0e0b06;
-    color: rgba(200,185,154,0.5);
-    padding: 3rem 10%;
+    background: #111;
+    color: #777;
     text-align: center;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
+    padding: 2rem;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.78rem;
+    line-height: 1.8;
   }
 
-  footer p { color: rgba(200,185,154,0.5); margin-bottom: 0.5rem; }
-
-  @media (max-width: 768px) {
-    section { padding: 3rem 5%; }
-    #home { padding: 4rem 5%; }
+  @media (max-width: 640px) {
+    section { padding: 2.5rem 1.25rem; }
+    #home { padding: 2.5rem 1.25rem; }
     nav { padding: 0 1rem; }
-    .nav-links a { padding: 0 0.6rem; font-size: 0.65rem; }
-    .figure-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="#home" class="nav-brand">Architecture of Fear</a>
-  <ul class="nav-links">
-    <li><a href="#profile">Profile</a></li>
-    <li><a href="#research">Overview</a></li>
-    <li><a href="#legal">Legal</a></li>
-    <li><a href="#politics">Politics</a></li>
-    <li><a href="#media">Media</a></li>
-    <li><a href="#surveillance">Surveillance</a></li>
-    <li><a href="#economic">Economic</a></li>
-    <li><a href="#counter">Counter</a></li>
-    <li><a href="#bibliography">Sources</a></li>
-  </ul>
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand">Islamophobia in the US</a>
+    <ul class="nav-links">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#legal">Legal</a></li>
+      <li><a href="#politics">Politics</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#surveillance">Surveillance</a></li>
+      <li><a href="#economic">Economic</a></li>
+      <li><a href="#counter">Counter</a></li>
+      <li><a href="#bibliography">Sources</a></li>
+    </ul>
+  </div>
 </nav>
 
 <!-- HERO -->
-<section id="home" style="padding-top: 5rem; padding-bottom: 5rem;">
-  <div class="hero-eyebrow">A Research Project on Islamophobia in the United States</div>
-  <h1 class="hero-title">The <em>Architecture</em><br>of Fear</h1>
-  <p class="hero-subtitle">How the United States has embedded anti-Muslim discrimination into its laws, institutions, media, and political culture — and how Muslim Americans are fighting back.</p>
-  <div class="hero-thesis">
-    <strong style="color: var(--gold); font-style: normal; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; font-size: 0.8rem; text-transform: uppercase;">Central Argument</strong><br><br>
-    Islamophobia in the United States is not the product of individual prejudice — it is a structural system. From post-9/11 surveillance programs to the Muslim Ban, from anti-Sharia legislation to Hollywood stereotyping, the American state and its cultural institutions have systematically codified the "othering" of Muslims — disguising discrimination behind the language of security, sovereignty, and law.
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">A Research Project · Islamophobia Studies · Spring 2026</div>
+    <h1>The Architecture of Fear:<br>Islamophobia in the United States</h1>
+    <p class="hero-sub">How the United States has embedded anti-Muslim discrimination into its laws, institutions, media, and political culture — and how Muslim Americans are fighting back.</p>
+    <div class="hero-thesis">
+      <strong>Central Argument</strong>
+      Islamophobia in the United States is not the product of individual prejudice — it is a structural system. From post-9/11 surveillance programs to the Muslim Ban, from anti-Sharia legislation to Hollywood stereotyping, the American state and its cultural institutions have systematically codified the "othering" of Muslims — disguising discrimination behind the language of security, sovereignty, and law.
+    </div>
+    <div class="hero-names">By <span>Nour Jamjoom · Deema Marwahi · Jinan Tofaha</span></div>
   </div>
-  <div class="hero-team">
-    A project by <span>Nour Jamjoom · Deema Marwahi · Jinan Tofaha</span>
-  </div>
-  <div class="scroll-cue">Scroll to explore</div>
 </section>
 
 <!-- COUNTRY PROFILE -->
 <section id="profile">
-  <div class="section-label">Section 01</div>
-  <h2>Country Profile:<br>The United States</h2>
-  <p class="lead">Understanding the landscape in which Islamophobia operates requires a grounding in who Muslim Americans are — and who the United States says they are.</p>
+  <div class="section-inner">
+    <div class="section-num">Section 01</div>
+    <h2>Country Profile: The United States</h2>
+    <p class="lead">Understanding the landscape in which Islamophobia operates requires a grounding in who Muslim Americans are — and who the United States says they are.</p>
 
-  <table class="profile-table">
-    <tr><th>Population</th><td>Approximately 335 million (2024). Muslim Americans number between 3.5 and 7 million, comprising roughly 1–2% of the total population. They are among the fastest-growing religious communities in the country.</td></tr>
-    <tr><th>Religious Composition</th><td>Predominantly Christian (63%). Muslim Americans (1–2%), Jewish Americans (2%), and those with no religious affiliation (26%) make up the remaining share. The US enshrines freedom of religion in the First Amendment's Establishment and Free Exercise Clauses.</td></tr>
-    <tr><th>Muslim Demographics</th><td>Muslim Americans are racially and ethnically diverse: approximately 30% are South Asian, 25% Arab, 20% Black American, 7% African, and the remainder are white, Hispanic, or multiracial. About 58% are immigrants or children of immigrants. (Pew Research Center, 2017)</td></tr>
-    <tr><th>Historical Presence</th><td>Muslims have been present in North America since before the founding. Scholars estimate that 10–30% of enslaved Africans brought to the Americas were Muslim. The first documented Muslim community in the continental US dates to the late 19th century, with significant immigration waves in the 20th century.</td></tr>
-    <tr><th>Legal Framework</th><td>The Constitution nominally protects religious liberty, but federal and state laws since 2001 have introduced significant carve-outs that disproportionately affect Muslim Americans — from the PATRIOT Act to the Travel Ban to state-level anti-Sharia legislation.</td></tr>
-    <tr><th>Key Turning Point</th><td>September 11, 2001. The al-Qaeda attacks on the World Trade Center and Pentagon fundamentally restructured the relationship between the US government and Muslim communities, initiating an era of mass surveillance, discriminatory legislation, and political scapegoating that continues to the present day.</td></tr>
-  </table>
+    <table>
+      <tr><th>Population</th><td>Approximately 335 million (2024). Muslim Americans number between 3.5 and 7 million, comprising roughly 1–2% of the total population. They are among the fastest-growing religious communities in the country.</td></tr>
+      <tr><th>Religious Composition</th><td>Predominantly Christian (63%). Muslim Americans (1–2%), Jewish Americans (2%), and those with no religious affiliation (26%) make up the remaining share. The US enshrines freedom of religion in the First Amendment's Establishment and Free Exercise Clauses.</td></tr>
+      <tr><th>Muslim Demographics</th><td>Muslim Americans are racially and ethnically diverse: approximately 30% South Asian, 25% Arab, 20% Black American, 7% African, and the remainder white, Hispanic, or multiracial. About 58% are immigrants or children of immigrants. (Pew Research Center, 2017)</td></tr>
+      <tr><th>Historical Presence</th><td>Muslims have been present in North America since before the founding. Scholars estimate that 10–30% of enslaved Africans brought to the Americas were Muslim. The first documented Muslim community dates to the late 19th century, with significant immigration waves in the 20th century.</td></tr>
+      <tr><th>Legal Framework</th><td>The Constitution nominally protects religious liberty, but federal and state laws since 2001 have introduced significant carve-outs — from the PATRIOT Act to the Travel Ban to state-level anti-Sharia legislation.</td></tr>
+      <tr><th>Key Turning Point</th><td>September 11, 2001. The al-Qaeda attacks fundamentally restructured the relationship between the US government and Muslim communities, initiating an era of mass surveillance, discriminatory legislation, and political scapegoating that continues to the present day.</td></tr>
+    </table>
+  </div>
 </section>
 
-<!-- RESEARCH OVERVIEW -->
-<section id="research" class="dark-section" style="background: var(--ink);">
-  <div class="section-label">Section 02</div>
-  <h2>Islamophobia in the<br>United States: An Overview</h2>
-  <p class="lead" style="color: #a09070;">What scholars call "structural Islamophobia" has been built layer by layer — through law, policy, media, and political rhetoric — since long before 9/11.</p>
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-inner">
+    <div class="section-num">Section 02</div>
+    <h2>Islamophobia in the United States: An Overview</h2>
+    <p class="lead">What scholars call "structural Islamophobia" has been built layer by layer — through law, policy, media, and political rhetoric — since long before 9/11.</p>
 
-  <p>Islamophobia, as defined by scholars Khaled Beydoun and others, is not simply a personal prejudice but a systemic phenomenon with three interlocking dimensions: <em>structural</em> (institutionalized in laws and state policy), <em>dialectical</em> (reproduced through political rhetoric and media), and <em>interpersonal</em> (manifesting as hate crimes and everyday discrimination). In the United States, all three dimensions operate simultaneously and reinforce one another.</p>
+    <p>Islamophobia, as defined by scholars Khaled Beydoun and others, is not simply personal prejudice but a systemic phenomenon with three interlocking dimensions: <em>structural</em> (institutionalized in laws and state policy), <em>dialectical</em> (reproduced through political rhetoric and media), and <em>interpersonal</em> (manifesting as hate crimes and everyday discrimination). In the United States, all three operate simultaneously and reinforce one another.</p>
 
-  <p>The Othering and Belonging Institute at UC Berkeley, in its landmark 2018 report <em>Legalizing Othering: The United States of Islamophobia</em>, found that Islamophobia in the US had been increasingly embedded into the legal system — not through overt religious discrimination (which the Constitution formally prohibits), but through religion-neutral language that nonetheless produces religion-targeted outcomes. The Travel Ban was framed as a national security measure. Anti-Sharia bills were framed as protecting American courts from "foreign law." NSEERS was framed as immigration administration. In each case, the language was neutral; the impact was specific.</p>
+    <p>The Othering and Belonging Institute at UC Berkeley, in its landmark 2018 report <em>Legalizing Othering: The United States of Islamophobia</em>, found that Islamophobia had been increasingly embedded into the legal system — not through overt religious discrimination (which the Constitution formally prohibits), but through religion-neutral language that nonetheless produces religion-targeted outcomes. The Travel Ban was framed as a national security measure. Anti-Sharia bills were framed as protecting American courts from "foreign law." In each case, the language was neutral; the impact was specific.</p>
 
-  <div class="pullquote">
-    Islamophobia is a form of legal, political, and social othering of, and discrimination against, Muslims and those perceived to be Muslim. At the structural level, it manifests through the policing, profiling, surveillance, torture, and detention of people along racial and religious lines.
-    <cite>— Othering & Belonging Institute, UC Berkeley, 2024</cite>
+    <blockquote>
+      Islamophobia is a form of legal, political, and social othering of, and discrimination against, Muslims and those perceived to be Muslim. At the structural level, it manifests through the policing, profiling, surveillance, torture, and detention of people along racial and religious lines.
+      <cite>— Othering & Belonging Institute, UC Berkeley, 2024</cite>
+    </blockquote>
+
+    <div class="stat-grid">
+      <div class="stat-box"><span class="stat-number">8,658</span><span class="stat-label">Anti-Muslim complaints filed with CAIR in 2024 — a record high</span></div>
+      <div class="stat-box"><span class="stat-number">230+</span><span class="stat-label">Anti-Muslim bills introduced in US state legislatures since 2010</span></div>
+      <div class="stat-box"><span class="stat-number">94%</span><span class="stat-label">Of Muslim Americans say Islamophobia affects their mental health (UC Berkeley, 2020)</span></div>
+      <div class="stat-box"><span class="stat-number">150%</span><span class="stat-label">Increase in workplace discrimination claims by Muslims between 2001 and 2011</span></div>
+    </div>
+
+    <p>This website traces how Islamophobia functions across multiple domains — legal, political, economic, and cultural — and argues that these domains are interlocking components of a single system. Understanding that system is the first step toward dismantling it.</p>
   </div>
-
-  <p>The September 11 attacks provided the political context for a dramatic acceleration of this structural discrimination. But the roots run deeper — in a long American history of nativism, racial exclusion, and religious othering that has targeted different groups at different moments: Catholics in the 19th century, Japanese Americans during World War II, and Muslims in the post–Cold War era and especially after 2001.</p>
-
-  <div class="stat-grid">
-    <div class="stat-box"><span class="stat-number">8,658</span><span class="stat-label">Anti-Muslim complaints filed with CAIR in 2024 — a record high</span></div>
-    <div class="stat-box"><span class="stat-number">230+</span><span class="stat-label">Anti-Muslim bills introduced in US state legislatures since 2010</span></div>
-    <div class="stat-box"><span class="stat-number">94%</span><span class="stat-label">Of Muslim Americans say Islamophobia affects their mental health (UC Berkeley, 2020)</span></div>
-    <div class="stat-box"><span class="stat-number">150%</span><span class="stat-label">Increase in workplace discrimination claims by Muslims between 2001 and 2011</span></div>
-  </div>
-
-  <p>This website traces how Islamophobia functions across multiple domains — legal, political, economic, and cultural — and argues that these domains are not separate phenomena but interlocking components of a single system. Understanding that system is the first step toward dismantling it.</p>
 </section>
 
 <!-- LEGAL -->
 <section id="legal">
-  <div class="section-label">Section 03</div>
-  <h2>Legal Restrictions &<br>Policy</h2>
-  <p class="lead">The most powerful tool of structural Islamophobia is the law itself — neutrally worded statutes that produce discriminatory outcomes with full government authority.</p>
+  <div class="section-inner">
+    <div class="section-num">Section 03</div>
+    <h2>Legal Restrictions & Policy</h2>
+    <p class="lead">The most powerful tool of structural Islamophobia is the law itself — neutrally worded statutes that produce discriminatory outcomes with full government authority.</p>
 
-  <p>Three major legal instruments illustrate how the US government has used the authority of law to institutionalize the othering of Muslims: the post-9/11 PATRIOT Act and special registration program (NSEERS), the Muslim Travel Ban, and a nationwide campaign of anti-Sharia legislation at the state level. Together, they form what the Othering and Belonging Institute calls a project of "legalizing othering."</p>
+    <p>Three major legal instruments illustrate how the US government has used the authority of law to institutionalize the othering of Muslims: the post-9/11 PATRIOT Act and NSEERS registration program, the Muslim Travel Ban, and a nationwide campaign of anti-Sharia legislation. Together, they form what the Othering and Belonging Institute calls "legalizing othering."</p>
 
-  <h3>The Muslim Travel Ban</h3>
-  <p>On January 27, 2017, one week after taking office, President Trump signed Executive Order 13769 — commonly known as the Muslim Ban. The order suspended the US Refugee Resettlement Program and barred nationals of seven Muslim-majority countries from entering the United States: Iran, Iraq, Libya, Somalia, Sudan, Syria, and Yemen. After legal challenges led to revisions, the final version — upheld by the US Supreme Court in <em>Trump v. Hawaii</em> (2018) — maintained indefinite restrictions on nationals of several Muslim-majority countries while adding Venezuela and North Korea to provide a veneer of religious neutrality.</p>
+    <h3>The Muslim Travel Ban</h3>
+    <p>On January 27, 2017, President Trump signed Executive Order 13769 — the Muslim Ban — suspending the US Refugee Resettlement Program and barring nationals of seven Muslim-majority countries: Iran, Iraq, Libya, Somalia, Sudan, Syria, and Yemen. The final version, upheld by the Supreme Court in <em>Trump v. Hawaii</em> (2018), added Venezuela and North Korea to provide a veneer of religious neutrality.</p>
 
-  <p>Critics, including UN human rights bodies and the American Civil Liberties Union, argued that the ban violated the US government's international obligations under the International Covenant on Civil and Political Rights by disproportionately discriminating against Muslims. Justice Sonia Sotomayor's dissent in the Supreme Court case directly compared the ruling to <em>Korematsu v. United States</em>, which had upheld the internment of Japanese Americans during World War II.</p>
+    <blockquote>
+      The Travel Ban clearly demonstrates the US government's violation of its international human rights obligations, as the ban disproportionately discriminates against Muslims.
+      <cite>— Othering & Belonging Institute, UC Berkeley, submitted to the UN Human Rights Council (2019)</cite>
+    </blockquote>
 
-  <div class="pullquote">
-    The Travel Ban clearly demonstrates the US government's violation of its international human rights obligations, as the ban disproportionately discriminates against Muslims.
-    <cite>— Othering & Belonging Institute, UC Berkeley, submitted to the UN Human Rights Council (2019)</cite>
+    <h3>NSEERS: The Post-9/11 Muslim Registry</h3>
+    <p>In 2002, the Department of Justice launched the National Security Entry-Exit Registration System (NSEERS), requiring males aged 16 and older from 25 countries — 24 of which were Muslim-majority — to register, be fingerprinted, photographed, and interrogated. More than 80,000 foreign nationals were registered. The program produced zero terrorism-related prosecutions and was suspended in 2011.</p>
+
+    <p>Legal scholars have noted that NSEERS served as both a precursor and a template: Kris Kobach — who designed NSEERS under President George W. Bush — was among Trump's advisors when he proposed a "Muslim registry" during the 2016 campaign. Hatem Bazian documented how NSEERS established the precedent of treating Muslim identity as a basis for state suspicion. (Bazian, 2014)</p>
+
+    <h3>Anti-Sharia Legislation</h3>
+    <p>Beginning in 2010, a coordinated campaign pushed state legislatures to ban the application of "foreign law" in American courts — with Islam as the real target. Since 2010, more than 230 such bills have been introduced in 43 states, with approximately a dozen states enacting some version. The template legislation, authored by attorney David Yerushalmi, originally proposed making adherence to sharia a felony punishable by 20 years in prison.</p>
+
+    <blockquote>
+      Researchers argued that anti-Sharia rhetoric and legislation were not truly aimed at combating extremism, but instead reflected a deliberate strategy of exploiting anti-Muslim rhetoric — with most anti-Sharia laws passed in 2011, 2013, and 2015, each coinciding with presidential or midterm election cycles.
+      <cite>— Othering & Belonging Institute / UC Berkeley Haas Institute (2017)</cite>
+    </blockquote>
   </div>
-
-  <h3>NSEERS: The Post-9/11 Muslim Registry</h3>
-  <p>In 2002, the Department of Justice launched the National Security Entry-Exit Registration System (NSEERS), requiring males aged 16 and older on temporary visas from 25 countries — 24 of which were Muslim-majority — to register at immigration offices, be fingerprinted, photographed, and subjected to lengthy interrogations. At its peak, more than 80,000 foreign nationals were registered. The program resulted in mass detentions and deportations without producing a single terrorism-related prosecution. The DHS Office of the Inspector General later concluded that the NSEERS database was unreliable and that the program was an inefficient use of government resources. It was suspended in 2011.</p>
-
-  <p>Legal scholars have noted that NSEERS served as both a precursor and a template: Trump's proposal during the 2016 campaign for a "Muslim registry" drew direct comparisons to NSEERS, and Kris Kobach — who designed the NSEERS program under President George W. Bush — was among Trump's advisors on immigration policy. Hatem Bazian of UC Berkeley, writing in the <em>Islamophobia Studies Journal</em>, documented how NSEERS established the precedent of treating Muslim identity as a basis for state suspicion. (Bazian, 2014)</p>
-
-  <h3>Anti-Sharia Legislation</h3>
-  <p>Beginning in 2010, a coordinated campaign — driven by organizations including ACT for America, the Center for Security Policy, and the American Freedom Law Center — pushed state legislatures across the country to ban the application of "foreign law" in American courts. The real target, as proponents openly acknowledged, was Islamic law (sharia). Since 2010, more than 230 such bills have been introduced in 43 states, with approximately a dozen states enacting some form of this legislation.</p>
-
-  <p>The template legislation, authored by attorney David Yerushalmi, originally proposed making adherence to sharia a felony punishable by 20 years in prison. After an Oklahoma law explicitly targeting sharia was ruled unconstitutional, subsequent versions used neutral language prohibiting "foreign law" — but, as the Southern Poverty Law Center has documented, the intent remained the same: to stigmatize Muslims and cast Islam as incompatible with American law.</p>
-
-  <div class="pullquote">
-    Researchers argued that anti-Sharia rhetoric and legislation were not truly aimed at combating extremism, but instead reflected a deliberate strategy of exploiting anti-Muslim rhetoric — with most anti-Sharia laws passed in 2011, 2013, and 2015, each coinciding with presidential or midterm election cycles.
-    <cite>— Othering & Belonging Institute / UC Berkeley Haas Institute (2017)</cite>
-  </div>
-
-  <p>The American Bar Association has formally opposed such legislation, noting that existing safeguards already protect against foreign law that conflicts with constitutional rights, and warning that the bans could have unintended consequences for international commerce and religious arbitration used by Jewish, Christian, and Muslim communities alike.</p>
 </section>
 
 <!-- POLITICS -->
-<section id="politics" class="dark-section" style="background: var(--ink);">
-  <div class="section-label">Section 04</div>
-  <h2>Political Figures &<br>Electoral Islamophobia</h2>
-  <p class="lead" style="color: #a09070;">Islamophobia has become a recurring electoral tool — deployed by candidates to consolidate a base, define an enemy, and translate fear into votes.</p>
+<section id="politics">
+  <div class="section-inner">
+    <div class="section-num">Section 04</div>
+    <h2>Political Figures & Electoral Islamophobia</h2>
+    <p class="lead">Islamophobia has become a recurring electoral tool — deployed by candidates to consolidate a base, define an enemy, and translate fear into votes.</p>
 
-  <p>The 2016 presidential campaign marked a turning point in the mainstreaming of anti-Muslim rhetoric in American politics. What had previously been confined to fringe organizations and online forums moved into the center of a major-party campaign. Research by Khaled Beydoun and others identifies "dialectical Islamophobia" — the reproduction of anti-Muslim sentiment through political speech — as the mechanism through which structural Islamophobia is normalized and legitimized in the public imagination.</p>
+    <p>The 2016 presidential campaign marked a turning point in the mainstreaming of anti-Muslim rhetoric. Research by Khaled Beydoun identifies "dialectical Islamophobia" — the reproduction of anti-Muslim sentiment through political speech — as the mechanism through which structural Islamophobia is normalized and legitimized.</p>
 
-  <div class="figure-grid">
-    <div class="figure-card">
-      <div class="figure-name">Donald J. Trump</div>
-      <div class="figure-role">45th & 47th President of the United States</div>
-      <p>Trump's 2015–16 campaign was characterized by sustained anti-Muslim rhetoric. He called for a "complete shutdown" of Muslim immigration, proposed a database tracking Muslims in the US, and referred to mosques as "places of radicalization." Researchers analyzing his Twitter rhetoric identified strategies of generalization, presupposition, and hyperbole — consistently linking Muslim identity to terrorism. Upon taking office, Trump appointed known Islamophobes including Steve Bannon, Michael Flynn, and Sebastian Gorka to senior White House positions. His administration enacted the Muslim Travel Ban, proposed "ideological screening" for immigrants, and — upon returning to power in 2025 — pledged to bar Gaza refugees and conduct expanded "ideological screening." (Brennan Center for Justice, 2017; Khan et al., 2021)</p>
+    <div class="figure-grid">
+      <div class="card">
+        <div class="card-tag">45th & 47th President</div>
+        <h4>Donald J. Trump</h4>
+        <p>Trump's 2015–16 campaign called for a "complete shutdown" of Muslim immigration, proposed a database tracking Muslims in the US, and referred to mosques as "places of radicalization." He appointed known Islamophobes including Steve Bannon, Michael Flynn, and Sebastian Gorka to senior White House positions, and enacted the Muslim Travel Ban. (Brennan Center for Justice, 2017; Khan et al., 2021)</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Former Speaker of the House</div>
+        <h4>Newt Gingrich</h4>
+        <p>Gingrich called for testing every Muslim in America and deporting those who "believe in sharia." He described sharia as a "mortal threat to the survival of freedom in the United States" and argued for discriminating against Muslims who adhere to sharia — rhetoric that directly amplified the anti-Sharia legislative campaign. (Brookings Institution, 2022)</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Governor of Texas</div>
+        <h4>Greg Abbott</h4>
+        <p>In 2025, Abbott ordered investigations into alleged "Sharia courts" in Texas — which legal experts confirmed do not exist. He signed legislation banning so-called "Sharia compounds" and designated Muslim civic organizations as foreign terrorist organizations. Al Jazeera described Abbott's actions as a "panic machine that transforms ordinary Muslim life into a threat narrative." (Al Jazeera, 2025)</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Coordinated Infrastructure</div>
+        <h4>The Islamophobia Network</h4>
+        <p>The Center for American Progress has documented an "Islamophobia network" — 33 core organizations and 41 more in the outer ring — whose primary purpose is spreading anti-Muslim ideology. Groups including ACT for America (designated an SPLC hate group) have coordinated legislative campaigns, media messaging, and public rallies, including a nationwide "March Against Sharia" in 2017. (Center for American Progress; SPLC)</p>
+      </div>
     </div>
-    <div class="figure-card">
-      <div class="figure-name">Newt Gingrich</div>
-      <div class="figure-role">Former Speaker of the House, 2016 Presidential Candidate</div>
-      <p>Gingrich called for testing every Muslim in America and deporting those who "believe in sharia." He described sharia as a "mortal threat to the survival of freedom in the United States and in the world" and argued that the United States should discriminate against Muslims who adhere to sharia. His rhetoric directly paralleled and amplified the anti-Sharia legislative campaign underway in state legislatures. (Brookings Institution, 2022)</p>
-    </div>
-    <div class="figure-card">
-      <div class="figure-name">Greg Abbott</div>
-      <div class="figure-role">Governor of Texas (R)</div>
-      <p>In 2025, Abbott ordered investigations into alleged "Sharia courts" in Texas — which legal experts confirmed do not exist. He signed legislation banning so-called "Sharia compounds" and designated Muslim civic organizations as foreign terrorist organizations — a designation he lacked the legal authority to make. Lawyers noted the order was more about political messaging than legal action: designed to portray Muslim civic engagement as a security threat. Al Jazeera described Abbott's actions as the latest product of a long-running "panic machine that transforms ordinary Muslim life into a threat narrative." (Al Jazeera, 2025)</p>
-    </div>
-    <div class="figure-card">
-      <div class="figure-name">The Islamophobia Network</div>
-      <div class="figure-role">Coordinated Infrastructure of Anti-Muslim Organizations</div>
-      <p>The Center for American Progress has documented an "Islamophobia network" — a cluster of organizations, think tanks, and media figures whose primary purpose is to spread anti-Muslim ideology. The inner core includes 33 organizations; the outer core, 41 more. Groups like ACT for America (the largest grassroots anti-Muslim group in the country, designated an SPLC hate group), the Center for Security Policy, and the American Freedom Law Center have coordinated legislative campaigns, media messaging, and public rallies — including a nationwide "March Against Sharia" in 2017 that attracted white nationalists and neo-Nazis. (Center for American Progress; Southern Poverty Law Center)</p>
-    </div>
+
+    <p>The consequences have been measurable. Hate crimes targeting Muslims reached their highest levels since 9/11 during and after the 2016 campaign. In 2016, the FBI recorded at least 381 anti-Muslim offenses — a direct correlation between electoral rhetoric and community violence.</p>
   </div>
-
-  <p>The consequences of this rhetoric have been measurable. Hate crimes targeting Muslims reached their highest levels since immediately after 9/11 during and after the 2016 campaign. In 2016, the FBI recorded at least 381 anti-Muslim offenses — a direct correlation between electoral rhetoric and community violence that scholars have extensively documented.</p>
 </section>
 
 <!-- MEDIA -->
 <section id="media">
-  <div class="section-label">Section 05</div>
-  <h2>Media, Film &<br>Cultural Representation</h2>
-  <p class="lead">Hollywood and mainstream American media have played a decisive role in constructing and normalizing the image of Muslims as dangerous, foreign, and suspect.</p>
+  <div class="section-inner">
+    <div class="section-num">Section 05</div>
+    <h2>Media, Film & Cultural Representation</h2>
+    <p class="lead">Hollywood and mainstream American media have played a decisive role in constructing and normalizing the image of Muslims as dangerous, foreign, and suspect.</p>
 
-  <p>Before any law was passed or surveillance program launched, American popular culture had already built a repertoire of anti-Muslim imagery. Scholar Jack Shaheen, in his landmark study <em>Reel Bad Arabs</em>, analyzed more than 900 Hollywood films and found that Arab and Muslim characters were portrayed as villains, terrorists, or buffoons in the overwhelming majority. Post-9/11, these stereotypes intensified dramatically.</p>
+    <p>Before any law was passed or surveillance program launched, American popular culture had already built a repertoire of anti-Muslim imagery. Scholar Jack Shaheen, in his landmark study <em>Reel Bad Arabs</em>, analyzed more than 900 Hollywood films and found that Arab and Muslim characters were portrayed as villains, terrorists, or buffoons in the overwhelming majority.</p>
 
-  <h3>Hollywood and the Terrorist Archetype</h3>
-  <p>Research on post-9/11 Hollywood reveals a dominant pattern: Muslim characters are primarily depicted as terrorists, extremists, or people connected to violence. Films such as <em>The Kingdom</em> (2007), <em>American Sniper</em> (2014), and television series such as <em>Homeland</em> (2011–2020) have been analyzed by scholars as reinforcing what Edward Said called "orientalism" — a Western cultural framework that positions the Muslim world as monolithic, backward, and threatening. As researchers note, post-9/11 Hollywood works greatly magnified Islamophobic representations compared to the pre-9/11 era, which itself already contained harmful stereotypes.</p>
+    <h3>Hollywood and the Terrorist Archetype</h3>
+    <p>Post-9/11 Hollywood reveals a dominant pattern: Muslim characters are primarily depicted as terrorists or extremists. Films such as <em>The Kingdom</em> (2007), <em>American Sniper</em> (2014), and television series such as <em>Homeland</em> (2011–2020) have been analyzed as reinforcing what Edward Said called "orientalism" — a Western cultural framework positioning the Muslim world as monolithic, backward, and threatening.</p>
 
-  <p>The primary stereotype of Arab and Muslim characters on screen post-9/11 is that they are terrorists or connected to terrorism — oppressive to women, exorbitantly wealthy, or simply violent. Muslim women, when they appear at all, are typically depicted as oppressed and in need of Western rescue. These portrayals have real consequences: they shape public attitudes, influence policy acceptance, and legitimize surveillance and discrimination by making Muslims legible only as threats.</p>
+    <blockquote>
+      Hollywood portrays Muslims predominantly as villains and terrorists post-9/11. Many studies have shown that hatred of Arabs and Muslims has been economically and politically bent, and that there has always been an American agenda to fulfill — finding a pretext for military intervention.
+      <cite>— Research on Hollywood Representation of Arab Muslims (Aleph, 2023)</cite>
+    </blockquote>
 
-  <div class="pullquote">
-    Hollywood portrays Muslims predominantly as villains and terrorists post-9/11. Many studies have shown that hatred of Arabs and Muslims has been economically and politically bent, and that there has always been an American agenda to fulfill — finding a pretext for military intervention.
-    <cite>— Research on Hollywood Representation of Arab Muslims (Aleph, 2023)</cite>
+    <h3>News Media and the Framing of Islam</h3>
+    <p>News coverage of Muslim communities has consistently framed Islam through the lens of security and extremism. A 2020 UC Berkeley survey found that nearly 94% of Muslim Americans said Islamophobia affects their mental and emotional well-being — a figure that reflects not only legal and political discrimination but also the psychological toll of constant negative media representation.</p>
+
+    <h3>Signs of Pushback</h3>
+    <p>Following backlash against the Travel Ban in 2017, five Hollywood showrunners met to discuss more genuine depictions of Muslims. Films like <em>The Big Sick</em> (2017) and <em>Ms. Marvel</em> (2022) have offered more humanizing portrayals — but these remain exceptions in a landscape still dominated by the terrorist archetype.</p>
   </div>
-
-  <h3>News Media and the Framing of Islam</h3>
-  <p>News coverage of Muslim communities in the United States has consistently framed Islam through the lens of security and extremism. A 2020 UC Berkeley survey found that nearly 94% of Muslim Americans said Islamophobia affects their mental and emotional well-being — a figure that reflects not only legal and political discrimination but also the psychological toll of constant negative media representation. Studies have documented that most Americans do not personally know a Muslim, which means that media representations fill the gap — with demonstrably harmful results for public attitudes toward Muslim communities.</p>
-
-  <h3>Signs of Pushback</h3>
-  <p>Following the backlash against the Muslim Travel Ban in 2017, five Hollywood showrunners met to discuss more genuine and three-dimensional depictions of Muslims on screen. Howard Gordon, executive producer of <em>Homeland</em>, subsequently engaged with Islamic community groups to broaden his understanding of Muslim life. Films like <em>The Big Sick</em> (2017) and <em>Ms. Marvel</em> (2022) have offered more humanizing portrayals, suggesting that industry awareness — combined with Muslim American creative talent — can shift the narrative. But these remain exceptions in a media landscape still dominated by the terrorist archetype.</p>
 </section>
 
 <!-- SURVEILLANCE -->
-<section id="surveillance" class="dark-section" style="background: var(--ink);">
-  <div class="section-label">Section 06</div>
-  <h2>Surveillance, Security &<br>Emergency Powers</h2>
-  <p class="lead" style="color: #a09070;">The post-9/11 surveillance apparatus treated an entire religious community as a suspect class — embedding that presumption of guilt into institutions that persist to this day.</p>
+<section id="surveillance">
+  <div class="section-inner">
+    <div class="section-num">Section 06</div>
+    <h2>Surveillance, Security & Emergency Powers</h2>
+    <p class="lead">The post-9/11 surveillance apparatus treated an entire religious community as a suspect class — embedding that presumption of guilt into institutions that persist to this day.</p>
 
-  <p>In the aftermath of September 11, the United States vastly expanded the power of law enforcement to surveil, profile, and detain. The PATRIOT Act eliminated many of the legal safeguards that had previously limited government surveillance, and both the FBI and local police departments — most notably the NYPD — launched systematic programs targeting Muslim communities not on the basis of specific suspicion but on the basis of religious identity alone.</p>
+    <p>In the aftermath of September 11, the United States vastly expanded the power of law enforcement to surveil, profile, and detain. The PATRIOT Act eliminated many legal safeguards, and both the FBI and local police — most notably the NYPD — launched systematic programs targeting Muslim communities not on the basis of specific suspicion but on the basis of religious identity alone.</p>
 
-  <h3>The NYPD's Muslim Surveillance Program</h3>
-  <p>Beginning in approximately 2002, the NYPD Intelligence Division launched one of the most extensive domestic surveillance programs in American history — directed entirely at Muslim communities. The program, revealed through a Pulitzer Prize-winning Associated Press investigation in 2012, involved mapping Muslim neighborhoods, photographing and recording license plates of mosque attendees, placing informants and undercover officers inside mosques, community centers, student organizations, and even a Muslim white-water rafting trip.</p>
+    <h3>The NYPD's Muslim Surveillance Program</h3>
+    <p>Beginning around 2002, the NYPD Intelligence Division launched one of the most extensive domestic surveillance programs in American history — directed entirely at Muslim communities. Revealed through a Pulitzer Prize-winning Associated Press investigation in 2012, the program involved mapping Muslim neighborhoods, photographing mosque attendees, and placing informants inside mosques, community centers, student organizations, and even a Muslim white-water rafting trip.</p>
 
-  <p>The ACLU's factsheet on the program reveals that the NYPD mapped communities from 28 so-called "ancestries of interest" — national origins associated with Muslim populations — while expressly excluding non-Muslim communities such as Coptic Christian Egyptians or Iranian Jews. In other words, the surveillance was explicitly based on religion, not behavior.</p>
+    <blockquote>
+      "We were all deemed as suspects until proven innocent. Muslim Americans are still regarded as suspicious and subjected to surveillance by security agencies. The methods may have changed… but the fact of surveillance is constant."
+      <cite>— Farhana Khera, Muslim Advocates; cited in PBS NewsHour (2021)</cite>
+    </blockquote>
 
-  <div class="pullquote">
-    "We were all deemed as suspects until proven innocent. Muslim Americans are still regarded as suspicious and subjected to surveillance by security agencies. The methods may have changed… but the fact of surveillance is constant."
-    <cite>— Farhana Khera, Muslim Advocates; cited in PBS NewsHour (2021)</cite>
-  </div>
+    <p>CUNY Law School's CLEAR project, interviewing 57 Muslim New Yorkers directly affected, found that mosque attendance dropped, religious conversations were self-censored, and imams could no longer provide confidential pastoral counseling. In 2018, the NYPD settled <em>Hassan v. City of New York</em>, paying damages to affected businesses and individuals.</p>
 
-  <p>The human consequences were profound and documented. CUNY Law School's CLEAR project, interviewing 57 Muslim New Yorkers directly affected, found that surveillance permeated every layer of community life: mosque attendance dropped, religious conversations were self-censored, business owners monitored their own internet usage, and imams could no longer provide confidential pastoral counseling. In 2018, the NYPD settled a lawsuit — <em>Hassan v. City of New York</em> — acknowledging that it had spied on at least 20 mosques, 14 restaurants, 11 retail stores, two grade schools, and two Muslim Student Associations in New Jersey, and paid damages to affected businesses and individuals.</p>
+    <h3>FBI Surveillance and the Informant System</h3>
+    <p>At the federal level, the FBI vastly expanded its use of informants after 9/11 — often deploying them inside Muslim communities without any specific basis for suspicion. A 2019 sociological study found that FBI agents predominantly asked questions about religious practices and mosque affiliation, leading researcher Sabrina Alimahomed-Wilson to conclude that the FBI treated Muslim ties to faith and community as inherently suspicious.</p>
 
-  <h3>FBI Surveillance and the Informant System</h3>
-  <p>At the federal level, the FBI vastly expanded its use of informants after 9/11 — often deploying them inside Muslim communities without any specific basis for suspicion. A 2019 sociological study of FBI contacts with Muslim Americans in Los Angeles found that agents predominantly asked questions about religious practices and mosque affiliation, leading researcher Sabrina Alimahomed-Wilson to conclude that the FBI treated Muslim ties to faith and community as inherently suspicious. The FBI also used the threat of deportation to coerce green card applicants into serving as informants against fellow Muslims — a practice documented by multiple civil rights organizations.</p>
-
-  <div class="stat-grid">
-    <div class="stat-box"><span class="stat-number">2002</span><span class="stat-label">NYPD's Muslim surveillance program launched — ran until at least 2014</span></div>
-    <div class="stat-box"><span class="stat-number">100mi</span><span class="stat-label">Radius around NYC within which NYPD surveilled every mosque</span></div>
-    <div class="stat-box"><span class="stat-number">300+</span><span class="stat-label">Of 970+ terrorism cases since 9/11 involved FBI informants (The Intercept)</span></div>
-    <div class="stat-box"><span class="stat-number">0</span><span class="stat-label">Terrorism cases produced by NYPD's years-long Muslim surveillance program</span></div>
+    <div class="stat-grid">
+      <div class="stat-box"><span class="stat-number">2002</span><span class="stat-label">NYPD's Muslim surveillance program launched — ran until at least 2014</span></div>
+      <div class="stat-box"><span class="stat-number">100mi</span><span class="stat-label">Radius around NYC within which NYPD surveilled every mosque</span></div>
+      <div class="stat-box"><span class="stat-number">300+</span><span class="stat-label">Of 970+ terrorism cases since 9/11 involved FBI informants (The Intercept)</span></div>
+      <div class="stat-box"><span class="stat-number">0</span><span class="stat-label">Terrorism cases produced by NYPD's years-long Muslim surveillance program</span></div>
+    </div>
   </div>
 </section>
 
 <!-- ECONOMIC -->
 <section id="economic">
-  <div class="section-label">Section 07</div>
-  <h2>Economic Discrimination<br>& Restrictions</h2>
-  <p class="lead">Islamophobia shapes not only how Muslims are governed, but how they can earn a living, build businesses, and participate in economic life.</p>
+  <div class="section-inner">
+    <div class="section-num">Section 07</div>
+    <h2>Economic Discrimination & Restrictions</h2>
+    <p class="lead">Islamophobia shapes not only how Muslims are governed, but how they can earn a living, build businesses, and participate in economic life.</p>
 
-  <p>Economic discrimination against Muslim Americans operates at multiple levels — from individual hiring decisions and workplace harassment to structural barriers created by the Travel Ban's separation of families and the no-fly list's impact on business travel. Together, these forces compound the exclusion produced by legal and political Islamophobia, making the economic consequences of discrimination both pervasive and difficult to escape.</p>
+    <p>Economic discrimination against Muslim Americans operates at multiple levels — from individual hiring decisions and workplace harassment to structural barriers created by the Travel Ban and the no-fly list. These forces compound the exclusion produced by legal and political Islamophobia.</p>
 
-  <h3>Workplace Discrimination and Employment</h3>
-  <p>Since 2001, workplace discrimination claims filed by Muslims have risen dramatically. The New York Times reported that although Muslims account for only about two percent of the American workforce, they filed nearly 25 percent of religious discrimination claims in 2009 — a ratio that reflects the intensity of discrimination rather than the size of the community. Between 2001 and 2011, workplace discrimination claims by Muslim Americans rose by 150 percent.</p>
+    <h3>Workplace Discrimination and Employment</h3>
+    <p>Since 2001, workplace discrimination claims filed by Muslims have risen dramatically. The New York Times reported that although Muslims account for only about two percent of the American workforce, they filed nearly 25 percent of religious discrimination claims in 2009. Between 2001 and 2011, such claims rose by 150 percent.</p>
 
-  <p>Examples of documented employment discrimination include businesses refusing to hire Muslim women who wear hijab; overt Islamophobic comments in oral and written performance evaluations; denial of prayer accommodations; and termination following 9/11 or other high-profile events associated with Islam. Courts have consistently found such discrimination unlawful under Title VII of the Civil Rights Act, but the volume of cases suggests enforcement alone cannot reverse systemic patterns.</p>
+    <blockquote>
+      Hiring discrimination against Muslim and Arab individuals is severe and widespread. Americans perceive Muslims and Arabs as a safety threat, and when a group is seen as culturally or economically threatening, they are less likely to receive support in their new country.
+      <cite>— Meta-Analysis of Hiring Discrimination Against Muslims (Bowling Green State University)</cite>
+    </blockquote>
 
-  <p>A National Bureau of Economic Research (NBER) study found that Arab and Muslim workers reduced their labor supply in response to prejudice — particularly in customer-facing and co-worker-intensive occupations — to avoid discrimination. The researchers described this as "avoidance-based sorting," a phenomenon in which discrimination distorts market outcomes not by excluding workers directly but by inducing them to withdraw from interactions with prejudiced market participants. The effect was twice as large among the self-employed, suggesting that even business ownership does not insulate Muslim Americans from discrimination.</p>
+    <p>A National Bureau of Economic Research study found that Arab and Muslim workers reduced their labor supply in response to prejudice — particularly in customer-facing occupations — to avoid discrimination. The researchers described this as "avoidance-based sorting," a phenomenon in which discrimination distorts market outcomes not by excluding workers directly but by inducing them to withdraw from interactions with prejudiced market participants.</p>
 
-  <div class="pullquote">
-    Hiring discrimination against Muslim and Arab individuals is severe and widespread. Americans perceive Muslims and Arabs as a safety threat, and when a group is seen as culturally or economically threatening, they are less likely to receive support in their new country.
-    <cite>— Meta-Analysis of Hiring Discrimination Against Muslims (Bowling Green State University, published in academic journal)</cite>
+    <h3>Travel, Banking, and the No-Fly List</h3>
+    <p>The Terrorist Screening Database (the "no-fly list") has been documented as disproportionately affecting Muslim Americans — many placed on the list without notice, without charges, and without an effective process for removal. CAIR has filed multiple lawsuits on behalf of Muslim Americans placed on watchlists without legal basis.</p>
+
+    <h3>The Gaza Effect: 2024 Record Discrimination</h3>
+    <p>In 2024, CAIR received 8,658 complaints — its highest annual total since it began tracking in 1996, a 7.4% increase from the prior year. Employment discrimination accounted for 15.4% of all cases. The surge coincided with the Israel-Gaza war and a spike in anti-Muslim and anti-Arab sentiment in workplaces and schools across the country.</p>
   </div>
-
-  <h3>Travel, Banking, and the No-Fly List</h3>
-  <p>The Terrorist Screening Database (the "no-fly list") has been documented as disproportionately affecting Muslim Americans, with many placed on the list without notice, without charges, and without an effective process for removal. Being on the no-fly list does not merely prevent air travel — it can prevent international business travel, academic conference participation, and family visits. CAIR has filed multiple lawsuits on behalf of Muslim Americans placed on watchlists without legal basis, including a landmark case in which the organization obtained a leaked copy of the secret no-fly list.</p>
-
-  <p>Muslim immigrants and refugees have also faced barriers to financial inclusion. The Travel Ban disrupted remittance networks and family financial arrangements spanning multiple countries. More broadly, the climate of Islamophobia — and the legal framework surrounding "material support" for terrorism — has created what civil rights advocates describe as a chilling effect on philanthropy within Muslim communities, as mosques and Islamic charities operate under heightened scrutiny and the risk of asset freezes.</p>
-
-  <h3>The Gaza Effect: 2024 Record Discrimination</h3>
-  <p>In 2024, CAIR received 8,658 complaints — its highest annual total since it began tracking discrimination in 1996, representing a 7.4% increase from the prior year. Employment discrimination alone accounted for 15.4% of all cases. The surge coincided with the Israel-Gaza war and a spike in anti-Muslim and anti-Arab sentiment in workplaces, schools, and public life across the country.</p>
 </section>
 
-<!-- COUNTER-ORGANIZATIONS -->
+<!-- COUNTER -->
 <section id="counter">
-  <div class="section-label">Section 08</div>
-  <h2>Counter-Organizations<br>& Resistance</h2>
-  <p class="lead">Against this architecture of discrimination, Muslim American communities and their allies have built institutions, won legal battles, and changed laws.</p>
+  <div class="section-inner">
+    <div class="section-num">Section 08</div>
+    <h2>Counter-Organizations & Resistance</h2>
+    <p class="lead">Against this architecture of discrimination, Muslim American communities and their allies have built institutions, won legal battles, and changed laws.</p>
 
-  <p>The response to Islamophobia in the United States has been neither passive nor isolated. Muslim American civil society has developed sophisticated organizations — operating across legal advocacy, political engagement, media, and community empowerment — that have achieved concrete victories even while the structural forces they confront remain powerful.</p>
-
-  <div class="org-card">
-    <div class="org-badge">C</div>
-    <div class="org-content">
-      <h4>Council on American-Islamic Relations (CAIR) — Founded 1994</h4>
-      <p>America's largest Muslim civil liberties organization, with 27 chapters nationwide. CAIR has won landmark legal cases on employment discrimination, religious accommodation, and surveillance; pressured major corporations; testified before Congress; obtained a leaked copy of the secret no-fly list; and successfully pressured the UN to establish an International Day to Combat Islamophobia. In 2024, CAIR recorded 8,658 civil rights complaints — its highest ever — and in 2025 won a ruling that photographing a Muslim inmate without her hijab violated her religious rights. CAIR also blocked certification of an anti-Muslim constitutional amendment in Oklahoma and won a lawsuit to permanently block it.</p>
+    <div class="org-item">
+      <div class="org-initial">C</div>
+      <div>
+        <h4>Council on American-Islamic Relations (CAIR) — Founded 1994</h4>
+        <p>America's largest Muslim civil liberties organization, with 27 chapters nationwide. CAIR has won landmark legal cases on employment discrimination, religious accommodation, and surveillance; testified before Congress; obtained a leaked copy of the secret no-fly list; and successfully pressured the UN to establish an International Day to Combat Islamophobia. In 2025, CAIR won a ruling that photographing a Muslim inmate without her hijab violated her religious rights, and permanently blocked an anti-Muslim constitutional amendment in Oklahoma.</p>
+      </div>
     </div>
-  </div>
 
-  <div class="org-card">
-    <div class="org-badge">M</div>
-    <div class="org-content">
-      <h4>Muslim Public Affairs Council (MPAC) — Founded 1988</h4>
-      <p>A national policy and advocacy organization headquartered in Los Angeles. MPAC engages directly with government officials, media, and community leaders to correct misperceptions about Islam and improve policies affecting Muslim Americans. MPAC has denounced terrorism, opposed racial profiling, and engaged in legislative advocacy on Capitol Hill. It has produced policy papers, worked with Hollywood to improve representation, and partnered with the FBI to build community-based counterterrorism approaches that don't rely on mass surveillance.</p>
+    <div class="org-item">
+      <div class="org-initial">M</div>
+      <div>
+        <h4>Muslim Public Affairs Council (MPAC) — Founded 1988</h4>
+        <p>A national policy and advocacy organization headquartered in Los Angeles. MPAC engages directly with government officials, media, and community leaders to correct misperceptions about Islam and improve policies affecting Muslim Americans. It has produced policy papers, worked with Hollywood to improve representation, and partnered with the FBI to build community-based counterterrorism approaches that don't rely on mass surveillance.</p>
+      </div>
     </div>
-  </div>
 
-  <div class="org-card">
-    <div class="org-badge">I</div>
-    <div class="org-content">
-      <h4>Institute for Social Policy and Understanding (ISPU)</h4>
-      <p>A nonpartisan research institution that produces data-driven research on Muslim American communities. ISPU's annual American Muslim Poll has been pivotal in countering media stereotypes with empirical evidence about who Muslim Americans actually are. Its Countering Islamophobia toolkit provides proven best practices for communities, educators, and organizations fighting discrimination at the local level.</p>
+    <div class="org-item">
+      <div class="org-initial">I</div>
+      <div>
+        <h4>Institute for Social Policy and Understanding (ISPU)</h4>
+        <p>A nonpartisan research institution that produces data-driven research on Muslim American communities. ISPU's annual American Muslim Poll has been pivotal in countering media stereotypes with empirical evidence. Its Countering Islamophobia toolkit provides best practices for communities, educators, and organizations fighting discrimination at the local level.</p>
+      </div>
     </div>
-  </div>
 
-  <div class="org-card">
-    <div class="org-badge">A</div>
-    <div class="org-content">
-      <h4>ACLU & Muslim Advocates</h4>
-      <p>The ACLU has been central to legal challenges against Muslim surveillance, the Travel Ban, and watchlist abuses. Muslim Advocates, which co-litigated the Hassan v. City of New York case, won a settlement requiring the NYPD to pay damages to surveilled businesses and individuals and to implement reforms. These organizations have worked in coalition with civil rights groups across faith traditions, building the interfaith alliances that have proven essential to legislative victories.</p>
+    <div class="org-item">
+      <div class="org-initial">A</div>
+      <div>
+        <h4>ACLU & Muslim Advocates</h4>
+        <p>The ACLU has been central to legal challenges against Muslim surveillance, the Travel Ban, and watchlist abuses. Muslim Advocates co-litigated <em>Hassan v. City of New York</em>, winning a settlement requiring the NYPD to pay damages and implement reforms.</p>
+      </div>
     </div>
-  </div>
 
-  <h3>Success Cases and Positive Examples</h3>
+    <h3>Success Cases</h3>
 
-  <div class="success-card">
-    <h4>Hassan v. City of New York — NYPD Surveillance Settlement (2018)</h4>
-    <p>In a landmark settlement, the NYPD agreed to pay damages to businesses and individuals it had unlawfully surveilled, attend a public meeting with affected plaintiffs, and implement reforms — including a bar against investigations based on race, religion, or ethnicity, and the creation of a civilian oversight role. The federal appeals court in the case compared the NYPD's conduct to the government's treatment of Japanese Americans during World War II. The settlement was described as "a monumental victory for American Muslim communities."</p>
-  </div>
+    <div class="success-item">
+      <h4>Hassan v. City of New York — NYPD Surveillance Settlement (2018)</h4>
+      <p>The NYPD agreed to pay damages to businesses and individuals it had unlawfully surveilled, implement reforms including a bar against investigations based on race, religion, or ethnicity, and create a civilian oversight role. The federal appeals court compared the NYPD's conduct to the government's treatment of Japanese Americans during World War II.</p>
+    </div>
 
-  <div class="success-card">
-    <h4>Washington State "Faith in Our State" Resolution (2013)</h4>
-    <p>When Washington state legislators proposed anti-Sharia bills, CAIR-WA built a coalition of faith, immigrant rights, and civil liberties groups — and formed strategic alliances with religious Republican lawmakers — to pass a counter-resolution reaffirming Washington's commitment to religious freedom. "Faith in Our State" was the first resolution of its kind since the rise of anti-Sharia initiatives in 2009. The Institute for Social Policy and Understanding cited it as a model for coalition-based counter-organizing.</p>
-  </div>
+    <div class="success-item">
+      <h4>Washington State "Faith in Our State" Resolution (2013)</h4>
+      <p>When Washington state legislators proposed anti-Sharia bills, CAIR-WA built a coalition of faith, immigrant rights, and civil liberties groups — and formed alliances with religious Republican lawmakers — to pass a counter-resolution reaffirming Washington's commitment to religious freedom. Cited by ISPU as a model for coalition-based counter-organizing.</p>
+    </div>
 
-  <div class="success-card">
-    <h4>International Day to Combat Islamophobia — UN Resolution (2022)</h4>
-    <p>Through sustained advocacy by CAIR and international partners, the United Nations General Assembly in 2022 formally adopted March 15 as the International Day to Combat Islamophobia — the first UN recognition of anti-Muslim discrimination as a distinct global phenomenon requiring a coordinated response. The resolution was a historic acknowledgment of the structural nature of Islamophobia at the international level.</p>
-  </div>
+    <div class="success-item">
+      <h4>International Day to Combat Islamophobia — UN Resolution (2022)</h4>
+      <p>Through sustained advocacy by CAIR and international partners, the UN General Assembly formally adopted March 15 as the International Day to Combat Islamophobia — the first UN recognition of anti-Muslim discrimination as a distinct global phenomenon requiring a coordinated response.</p>
+    </div>
 
-  <div class="success-card">
-    <h4>CAIR Oklahoma — Blocking Anti-Muslim Constitutional Amendment</h4>
-    <p>When Oklahoma voters passed an amendment to the state constitution banning sharia in 2010, CAIR challenged the law in federal court and secured a permanent injunction blocking implementation. A federal judge ruled the law unconstitutional. This victory established that explicitly religion-targeted legislation violates the Establishment Clause, setting a precedent that helped blunt the most overt versions of anti-Sharia bills in other states.</p>
+    <div class="success-item">
+      <h4>CAIR Oklahoma — Blocking Anti-Muslim Constitutional Amendment</h4>
+      <p>When Oklahoma voters passed an amendment banning sharia in 2010, CAIR challenged it in federal court and secured a permanent injunction. A federal judge ruled the law unconstitutional, establishing that explicitly religion-targeted legislation violates the Establishment Clause.</p>
+    </div>
   </div>
 </section>
 
 <!-- BIBLIOGRAPHY -->
-<section id="bibliography" style="background: var(--parchment);">
-  <div class="section-label">Section 09</div>
-  <h2>Works Cited</h2>
-  <p class="lead">All sources cited on this website in MLA format.</p>
+<section id="bibliography">
+  <div class="section-inner">
+    <div class="section-num">Section 09</div>
+    <h2>Works Cited</h2>
+    <p class="lead">All sources cited on this website in MLA format.</p>
 
-  <div class="bib-section">
     <h3>Academic Sources</h3>
     <div class="bib-entry">Bazian, Hatem. "National Entry-Exit Registration System: Arabs, Muslims, and Southeast Asians and Post-9/11 'Security Measures.'" <em>Islamophobia Studies Journal</em>, vol. 2, no. 1, Spring 2014, pp. 82–98. JSTOR.</div>
     <div class="bib-entry">Elsheikh, Elsadig, Basima Sisemore, and Natalie R. Lee. <em>Legalizing Othering: The United States of Islamophobia</em>. Haas Institute for a Fair and Inclusive Society, UC Berkeley, 2018.</div>
@@ -952,8 +704,8 @@
 
 <footer>
   <p>The Architecture of Fear: Islamophobia in the United States</p>
-  <p style="margin-top: 0.5rem;">Nour Jamjoom · Deema Marwahi · Jinan Tofaha</p>
-  <p style="margin-top: 1rem; font-size: 0.65rem; opacity: 0.5;">Submitted in partial fulfillment of course requirements · All sources cited in MLA format · Spring 2025</p>
+  <p>Nour Jamjoom · Deema Marwahi · Jinan Tofaha</p>
+  <p style="margin-top: 0.5rem; font-size: 0.7rem; opacity: 0.6;">Submitted in partial fulfillment of course requirements · All sources cited in MLA format · Spring 2026</p>
 </footer>
 
 </body>
